@@ -41,6 +41,27 @@ const EXERCISE_GUIDE = {
   腿弯举: ['hamstrings', '腘绳肌', ''],
   侧平举: ['shoulders', '三角肌中束', ''],
   平板支撑: ['core', '腹部和躯干稳定肌群', ''],
+  俯卧撑: ['chest', '胸大肌', '肱三头肌、三角肌前束辅助，前锯肌稳定肩胛'],
+  杠铃平板卧推: ['chest', '胸大肌', '肱三头肌、三角肌前束辅助'],
+  上斜哑铃卧推: ['chest', '胸大肌锁骨部', '三角肌前束、肱三头肌辅助'],
+  哑铃侧平举: ['shoulders', '三角肌中束', '肩胛周围肌群辅助'],
+  绳索面拉: ['shoulders', '三角肌后束、斜方肌中束', '菱形肌与肩外旋肌群辅助'],
+  杠铃俯身划船: ['back', '背阔肌、菱形肌和斜方肌中束', '肱二头肌辅助，躯干与髋部肌群提供稳定'],
+  单臂哑铃划船: ['back', '背阔肌、菱形肌和斜方肌中束', '三角肌后束、肱二头肌辅助'],
+  辅助引体向上: ['back', '背阔肌', '肱二头肌、肱肌辅助'],
+  绳索下压: ['arms', '肱三头肌', ''],
+  锤式弯举: ['arms', '肱肌、肱桡肌和肱二头肌', ''],
+  杠铃臀推: ['glutes', '臀大肌', '腘绳肌、内收肌辅助'],
+  保加利亚分腿蹲: ['squat', '前侧支撑腿的股四头肌、臀大肌', '臀中肌辅助稳定骨盆'],
+  反向弓步: ['squat', '前侧支撑腿的股四头肌、臀大肌', '核心与髋部肌群提供稳定'],
+  坐姿腿举: ['squat', '股四头肌、臀大肌', '髋内收肌辅助'],
+  坐姿腿屈伸: ['quadriceps', '股四头肌', ''],
+  坐姿腿弯举: ['hamstrings', '腘绳肌', '腓肠肌辅助屈膝'],
+  站姿提踵: ['calves', '腓肠肌、比目鱼肌', ''],
+  侧平板支撑: ['core', '腹斜肌、腰方肌', '臀中肌辅助稳定骨盆'],
+  死虫式: ['core', '腹直肌、腹斜肌和深层腹肌', '躯干保持稳定'],
+  鸟狗式: ['core', '竖脊肌、多裂肌和腹部稳定肌群', '臀部与肩部肌群辅助'],
+  绳索抗旋推举: ['core', '腹斜肌和深层腹肌', '躯干抵抗绳索的旋转牵拉'],
 };
 
 const UNITS = { original: '原记', kg: 'kg', lb: 'lb' };
@@ -48,8 +69,15 @@ const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '�
 const $ = (id) => document.getElementById(id);
 const formatNumber = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format;
 
+function guideForExercise(name) {
+  const trimmed = name.trim();
+  if (Object.hasOwn(EXERCISE_GUIDE, trimmed)) return EXERCISE_GUIDE[trimmed];
+  const canonical = window.exerciseDemos?.canonicalNameFor?.(trimmed);
+  return Object.hasOwn(EXERCISE_GUIDE, canonical) ? EXERCISE_GUIDE[canonical] : undefined;
+}
+
 function exercise(name, load, reps, sets) {
-  return { name, type: 'reps', group: EXERCISE_GUIDE[name]?.[0] ?? 'uncertain', load, unit: load === null ? 'original' : 'kg', reps, sets };
+  return { name, type: 'reps', group: guideForExercise(name)?.[0] ?? 'uncertain', load, unit: load === null ? 'original' : 'kg', reps, sets };
 }
 
 function safe(value) {
@@ -186,7 +214,7 @@ function emptyState(copy) {
 }
 
 function exerciseMuscles(item) {
-  const guide = Object.hasOwn(EXERCISE_GUIDE, item.name) && EXERCISE_GUIDE[item.name];
+  const guide = guideForExercise(item.name);
   if (guide && guide[0] === item.group) return { main: guide[1], detail: guide[2] };
   return { main: MUSCLE_GROUPS[item.group].label, detail: '' };
 }
@@ -656,7 +684,7 @@ function parseCoachLine(raw) {
   if (!timedMatch) return null;
   const name = timedMatch[1].trim();
   return {
-    name, type: 'timed', group: EXERCISE_GUIDE[name]?.[0] ?? 'uncertain',
+    name, type: 'timed', group: guideForExercise(name)?.[0] ?? 'uncertain',
     seconds: parseSeconds(timedMatch[2]),
   };
 }
@@ -808,7 +836,7 @@ function initialize() {
     if (control.dataset.field === 'type') updateRowType(row, control.value);
     if (control.dataset.field === 'group') row.dataset.explicitGroup = 'true';
     if (control.dataset.field === 'name' && !row.dataset.explicitGroup) {
-      rowControl(row, 'group').value = EXERCISE_GUIDE[control.value.trim()]?.[0] ?? 'uncertain';
+      rowControl(row, 'group').value = guideForExercise(control.value)?.[0] ?? 'uncertain';
     }
   });
   $('export-data').addEventListener('click', exportData);

@@ -149,13 +149,23 @@
 
       <section id="view-exercises" class="inner-view" aria-labelledby="exercises-heading" hidden>
         <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作示范、练习要点和常见错误。</p></div>
+        <div class="demo-tools">
+          <label class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span class="sr-only">搜索动作、肌群或器械</span>
+            <input id="demo-search" type="search" placeholder="搜索动作、肌群或器械" autocomplete="off">
+          </label>
+          <p id="demo-result-count" aria-live="polite"></p>
+        </div>
         <div class="demo-filters" role="group" aria-label="筛选部位">
           <button class="button button-secondary" type="button" data-demo-filter="all" aria-pressed="true">全部</button>
           <button class="button button-secondary" type="button" data-demo-filter="upper" aria-pressed="false">上肢</button>
           <button class="button button-secondary" type="button" data-demo-filter="lower" aria-pressed="false">下肢</button>
+          <button class="button button-secondary" type="button" data-demo-filter="core" aria-pressed="false">核心</button>
           <button class="button button-secondary" type="button" data-demo-filter="variants" aria-pressed="false">动作变式</button>
         </div>
         <div id="demo-library" class="demo-grid"></div>
+        <p id="demo-empty" class="empty-state" hidden>找不到匹配的示范。可以换个关键词，或切换到「全部」。</p>
         <p class="demo-source">播放时从本站读取随网页发布的 WebP 文件。姿势插图来自 <a href="https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations（CC0）</a>。真人动图由 Goulart 在 <a href="https://wger.de/" target="_blank" rel="noopener noreferrer">wger</a> 发布，已剪成循环片段，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</p>
       </section>
 

@@ -96,6 +96,20 @@
   font-size: .81rem;
 }
 
+.demo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px 14px;
+  margin-bottom: 11px;
+}
+
+.demo-tools p {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
 .demo-filters {
   display: flex;
   flex-wrap: wrap;
