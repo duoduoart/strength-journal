@@ -1,0 +1,154 @@
+.training-calendar__heading,
+.training-calendar__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.training-calendar__heading {
+  flex-wrap: wrap;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.training-calendar__heading h2 {
+  font-size: 1.19rem;
+  font-weight: 790;
+  letter-spacing: -.02em;
+}
+
+.training-calendar__summary {
+  border-radius: 6px;
+  background: var(--soft-lime);
+  color: var(--green-ink);
+  padding: .22rem .5rem;
+  font-size: .82rem;
+  font-weight: 680;
+}
+
+.training-calendar__toolbar {
+  flex-wrap: wrap;
+  margin: .95rem 0 .4rem;
+}
+
+.training-calendar__toolbar h3 {
+  font-size: 1rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.training-calendar__navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+}
+
+.training-calendar__control {
+  padding: .275rem .36rem;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: #495346;
+  font-size: .85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.training-calendar__control:hover {
+  background: var(--paper);
+}
+
+.training-calendar__control[aria-disabled="true"] {
+  border-color: transparent;
+  background: #f4f6f1;
+  color: #626b60;
+  cursor: default;
+}
+
+.training-calendar__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.training-calendar__table th {
+  padding: .32rem 0;
+  font-size: .85rem;
+  font-weight: 640;
+  color: var(--muted);
+}
+
+.training-calendar__table td {
+  padding: 0;
+}
+
+.training-calendar__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 1px .32rem;
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: .91rem;
+  font-weight: 610;
+}
+
+.training-calendar__day.is-outside {
+  color: #687165;
+  font-weight: 450;
+}
+
+.training-calendar__day[aria-current="date"] {
+  border-color: #cbd6c6;
+}
+
+.training-calendar__day.has-training {
+  color: #314e26;
+  font-weight: 770;
+}
+
+.training-calendar__day.has-training:hover {
+  background: #f0f6e8;
+}
+
+.training-calendar__day[aria-pressed="true"],
+.training-calendar__day[aria-pressed="true"]:hover {
+  border-color: #c6dcb1;
+  background: #e9f3dd;
+}
+
+.training-calendar__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #4e8a41;
+}
+
+.training-calendar__day .training-calendar__dot {
+  position: absolute;
+  bottom: 4px;
+}
+
+.training-calendar__legend {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .6rem;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}

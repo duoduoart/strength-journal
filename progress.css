@@ -1,0 +1,236 @@
+.progress-chart {
+  --plot-height: 10.5rem;
+  --plot-grid: #dce5d3;
+  padding: clamp(.8rem, 2.1vw, 1.4rem);
+  border: 1px solid #dce6d1;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7faf2, #fcfdf9);
+}
+
+.progress-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1.2rem;
+}
+
+.progress-metric {
+  padding: .45rem .75rem;
+  border: 1px solid #dce5d2;
+  border-radius: 8px;
+  background: #fff;
+  color: #47533f;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.progress-metric:hover {
+  background: #f1f6e9;
+}
+
+.progress-metric[aria-pressed="true"] {
+  border-color: #b2ce84;
+  background: #e7f3d4;
+  color: #304b21;
+}
+
+.progress-chart-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .55rem;
+}
+
+.progress-chart-title h3 {
+  color: #2f402a;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.progress-chart-title > span {
+  color: #53644d;
+  font-size: .8rem;
+}
+
+.progress-plot-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .6rem;
+}
+
+.progress-scale {
+  position: relative;
+  top: 1.35rem;
+  display: flex;
+  height: var(--plot-height);
+  flex-direction: column;
+  justify-content: space-between;
+  color: #53644d;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.progress-scale span {
+  height: 0;
+  transform: translateY(-.55em);
+}
+
+.progress-chart-scroll {
+  overflow-x: auto;
+  padding: 1.35rem 1px .25rem;
+  scrollbar-color: #c4d3b6 #f0f4ec;
+}
+
+.progress-bars {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--point-count), minmax(4.3rem, 1fr));
+  min-width: calc(var(--point-count) * 4.3rem);
+}
+
+.progress-bars::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--plot-height);
+  border-top: 1px solid var(--plot-grid);
+  background:
+    linear-gradient(var(--plot-grid), var(--plot-grid)) 0 33.333% / 100% 1px no-repeat,
+    linear-gradient(var(--plot-grid), var(--plot-grid)) 0 66.667% / 100% 1px no-repeat,
+    linear-gradient(var(--plot-grid), var(--plot-grid)) 0 100% / 100% 1px no-repeat;
+  content: "";
+}
+
+.progress-point,
+.progress-missing {
+  display: grid;
+  grid-template-rows: var(--plot-height) auto;
+  gap: .45rem;
+  min-width: 0;
+  padding: 0 0 .2rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #435642;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-point:focus-visible {
+  outline-offset: -2px;
+}
+
+.progress-point:hover,
+.progress-point[aria-pressed="true"] {
+  background: #dceccb45;
+}
+
+.progress-bar-space {
+  display: flex;
+  position: relative;
+  align-items: end;
+  justify-content: center;
+}
+
+.progress-bar-shape {
+  position: relative;
+  width: clamp(1.6rem, 56%, 4.5rem);
+  height: var(--point-height);
+  min-height: 2px;
+  border: 1px solid #8fb479;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #adc998;
+}
+
+.progress-point[aria-pressed="true"] .progress-bar-shape {
+  border-color: #658e3f;
+  background: linear-gradient(180deg, #a8cd79, #81a95b);
+}
+
+.progress-bar-shape > span {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  color: #35502a;
+  font-size: .82rem;
+  font-weight: 720;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.progress-point time,
+.progress-missing time {
+  font-size: .78rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.progress-point[aria-pressed="true"] time {
+  color: #354c2b;
+  font-weight: 720;
+}
+
+.progress-missing > span {
+  align-self: end;
+  color: #6c7869;
+}
+
+.progress-point-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .6rem;
+  min-height: 2.6rem;
+  margin-top: .5rem;
+  padding: .55rem .7rem;
+  border-radius: 8px;
+  background: #eaf2e1;
+  color: #40543a;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.progress-point-detail time {
+  white-space: nowrap;
+}
+
+.progress-point-detail strong {
+  color: #2a4426;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-chart .progress-summary {
+  margin: .65rem 0 0;
+  padding: 0;
+  background: transparent;
+  color: #4c5e47;
+}
+
+.progress-records-title {
+  margin: 1.2rem 0 .6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.progress-record-name {
+  display: block;
+}
+
+@media (max-width: 500px) {
+  .progress-chart {
+    --plot-height: 8.5rem;
+  }
+
+  .progress-plot-grid {
+    gap: .4rem;
+  }
+
+  .progress-metric {
+    padding-inline: .55rem;
+  }
+}

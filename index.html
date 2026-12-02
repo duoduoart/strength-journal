@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="记录力量训练，查看组数、肌群分布和同一动作的进步。">
+  <title>力量日记 · 个人训练日志</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./calendar.css">
+  <link rel="stylesheet" href="./progress.css">
+  <link rel="stylesheet" href="./demos.css">
+  <script src="./calendar.js" defer></script>
+  <script src="./demos.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 7v10m11-10v10M9.5 10v4m5-4v4M3 10v4m18-4v4M9.5 12h5M3 12h3.5m11 0H21"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3.5" width="15" height="17" rx="2"/><path d="M3.5 8H7m-3.5 4H7m-3.5 4H7m3-7h6m-6 4h6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 19.5h16m-15-4 5-5 4 3 5.5-7M15.5 6.5h4v4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4m8-4v4M4 10h16m-11 4h1m4 0h1m-6 3h1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M5 10V8a2 2 0 0 1 2-2h11m-3-3 3 3-3 3m4 5v2a2 2 0 0 1-2 2H6m3-3-3 3 3 3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6.5a5.5 5.5 0 1 1 6 0V16H9v-1.5ZM12 1v1m8 3-1 1M4 5l1 1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2H10l2 2h6.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M9 13h6m-3-3v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 5.5v13l10-6.5-10-6.5Z"/></symbol>
+  </svg>
+
+  <aside class="sidebar" aria-label="网站导航">
+    <a class="brand" href="#overview">
+      <span class="brand-icon"><svg class="icon"><use href="#i-dumbbell"></use></svg></span>
+      <span class="brand-text">力量日记<span>个人训练日志</span></span>
+    </a>
+    <nav class="nav">
+      <button class="nav-link is-active" data-view="overview" type="button" aria-current="page"><svg class="icon"><use href="#i-grid"></use></svg>训练总览</button>
+      <button class="nav-link" data-view="history" type="button"><svg class="icon"><use href="#i-book"></use></svg>训练记录</button>
+      <button class="nav-link" data-view="exercises" type="button"><svg class="icon"><use href="#i-play"></use></svg>动作示范</button>
+      <button class="nav-link" data-view="progress" type="button"><svg class="icon"><use href="#i-trend"></use></svg>进步追踪</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <details class="backup">
+        <summary><svg class="icon"><use href="#i-folder"></use></svg><span>数据备份</span><svg class="icon backup-chevron"><use href="#i-chevron"></use></svg></summary>
+        <div class="backup-panel">
+          <button id="export-data" type="button">导出训练数据</button>
+          <button id="import-data" type="button">导入训练数据</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+          <p class="backup-hint">训练数据保存在当前浏览器</p>
+        </div>
+      </details>
+      <div class="save-hint">训练数据保存在当前浏览器</div>
+    </div>
+  </aside>
+
+  <div class="layout">
+    <header class="topbar">
+      <p id="page-label">训练总览</p>
+      <button class="button button-primary" type="button" data-add-session><svg class="icon"><use href="#i-plus"></use></svg>新增训练</button>
+    </header>
+
+    <main class="main" id="main">
+      <section id="view-overview" aria-labelledby="overview-heading">
+        <div class="hero">
+          <div class="hero-content">
+            <h1 id="overview-heading">力量训练日志</h1>
+            <p>记录每次训练，回顾练了哪里、练了多少。</p>
+            <div class="hero-status"><svg class="icon"><use href="#i-calendar"></use></svg><span id="latest-status">等待第一条训练记录</span></div>
+          </div>
+        </div>
+
+        <section class="demo-shelf" aria-labelledby="demo-shelf-heading">
+          <div class="section-head">
+            <h2 id="demo-shelf-heading">动作示范</h2>
+            <a href="#exercises" class="button button-secondary">查看全部动作</a>
+          </div>
+          <div id="demo-preview" class="demo-grid demo-preview-grid"></div>
+        </section>
+
+        <section class="overview" aria-labelledby="summary-heading">
+          <div class="section-head">
+            <h2 id="summary-heading">训练概况</h2>
+            <label class="select-field"><span class="sr-only">统计时间范围</span><select id="dashboard-range"><option value="all">全部训练</option><option value="30">最近 30 天</option><option value="7">最近 7 天</option></select><svg class="icon"><use href="#i-chevron"></use></svg></label>
+          </div>
+          <div class="metrics">
+            <article class="metric"><div class="metric-label"><span class="metric-icon icon-lime"><svg class="icon"><use href="#i-calendar"></use></svg></span>训练次数</div><p class="metric-value"><strong id="metric-sessions">0</strong> 次</p><p class="metric-detail">已记录的训练场次</p></article>
+            <article class="metric"><div class="metric-label"><span class="metric-icon icon-blue"><svg class="icon"><use href="#i-dumbbell"></use></svg></span>动作记录</div><p class="metric-value"><strong id="metric-exercises">0</strong> 条</p><p class="metric-detail">按每次训练逐项统计</p></article>
+            <article class="metric"><div class="metric-label"><span class="metric-icon icon-violet"><svg class="icon"><use href="#i-layers"></use></svg></span>训练组数</div><p class="metric-value"><strong id="metric-sets">0</strong> 组</p><p class="metric-detail" id="metric-set-detail">0 动态组 · 0 静力组</p></article>
+            <article class="metric"><div class="metric-label"><span class="metric-icon icon-peach"><svg class="icon"><use href="#i-repeat"></use></svg></span>已记动态次数</div><p class="metric-value"><strong id="metric-reps">0</strong> 次</p><p class="metric-detail" id="metric-rep-detail">累计动态重复</p></article>
+          </div>
+        </section>
+
+        <div class="overview-grid">
+          <section class="panel muscles-panel" aria-labelledby="muscles-heading">
+            <div class="panel-heading">
+              <span class="panel-icon"><svg class="icon"><use href="#i-target"></use></svg></span>
+              <div><h2 id="muscles-heading">肌群分布</h2><p>按动作的主要训练部位统计组数</p></div>
+            </div>
+            <div id="muscle-chart" class="muscle-chart" aria-live="polite"></div>
+            <p class="panel-note">多关节动作按主要部位合计，每组只计一次。「待确认」保留原记录。</p>
+          </section>
+
+          <section class="panel recent-panel" aria-labelledby="recent-heading">
+            <div class="panel-heading">
+              <span class="panel-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <div><h2 id="recent-heading">最近训练</h2><p>展开查看重量、次数和组数</p></div>
+            </div>
+            <div id="recent-sessions" class="session-list"></div>
+            <a class="text-button" href="#history">查看全部训练记录</a>
+          </section>
+        </div>
+
+        <section class="panel advice-panel" aria-labelledby="advice-heading">
+          <div class="panel-heading">
+            <span class="panel-icon icon-lime"><svg class="icon"><use href="#i-bulb"></use></svg></span>
+            <div><h2 id="advice-heading">下次训练可以留意</h2><p>从同一动作的记录开始观察进步</p></div>
+          </div>
+          <div class="advice-grid">
+            <article><h3>先把计重方式记清楚</h3><p>哑铃记单只还是两只、杠铃是否包含杠重，都和教练确认后记下来。尽量在同一器械上比较。</p></article>
+            <article><h3>记录最后一组的余力</h3><p>试着备注「还可以做几次」。同样重量下做得更稳、次数更多，或余力更足，都值得记录。</p></article>
+            <article><h3>连续记录同一个动作</h3><p>用相同器械和动作版本追踪负重、每组次数或保持时长。进步追踪里可以按日期比较。</p></article>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-history" class="inner-view" aria-labelledby="history-heading" hidden>
+        <div class="inner-heading"><h1 id="history-heading">训练记录</h1><p>点选日历中带绿点的日期，查看当天的训练明细。</p></div>
+        <div class="history-grid">
+          <section id="training-calendar" class="panel" aria-labelledby="training-calendar-heading"></section>
+          <section class="panel history-panel" aria-labelledby="history-list-heading">
+            <div class="history-list-header">
+              <div><h2 id="history-list-heading" tabindex="-1">全部训练</h2><p id="history-count" class="history-count" aria-live="polite">0 次训练</p></div>
+              <button class="button button-secondary" id="clear-history-date" type="button" hidden>显示全部</button>
+            </div>
+            <div class="history-toolbar">
+              <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">搜索训练记录</span><input id="history-search" type="search" placeholder="搜索动作、训练名称或日期"></label>
+            </div>
+            <p class="history-note">「原记」用于单位待确认的记录。</p>
+            <div id="history-sessions" class="session-list history-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-exercises" class="inner-view" aria-labelledby="exercises-heading" hidden>
+        <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作过程或起止姿势。器械设置和动作细节以教练指导为准。</p></div>
+        <div class="demo-filters" role="group" aria-label="筛选部位">
+          <button class="button button-secondary" type="button" data-demo-filter="all" aria-pressed="true">全部</button>
+          <button class="button button-secondary" type="button" data-demo-filter="upper" aria-pressed="false">上肢</button>
+          <button class="button button-secondary" type="button" data-demo-filter="lower" aria-pressed="false">下肢</button>
+          <button class="button button-secondary" type="button" data-demo-filter="variants" aria-pressed="false">动作变式</button>
+        </div>
+        <div id="demo-library" class="demo-grid"></div>
+        <p class="demo-source">示意图来自 <a href="https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations（CC0）</a>。部分真人动图由 Goulart 在 <a href="https://wger.de/" target="_blank" rel="noopener noreferrer">wger</a> 发布，已裁剪为循环片段，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</p>
+      </section>
+
+      <section id="view-progress" class="inner-view" aria-labelledby="progress-heading" hidden>
+        <div class="inner-heading"><h1 id="progress-heading">进步追踪</h1><p>选择一个动作，比较不同训练日的负重、次数和组数。</p></div>
+        <section class="panel progress-panel" aria-label="动作历史">
+          <div class="progress-toolbar"><label for="progress-exercise">训练动作</label><label class="select-field"><select id="progress-exercise"></select><svg class="icon"><use href="#i-chevron"></use></svg></label></div>
+          <div id="progress-content"></div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="session-dialog" class="session-dialog" aria-labelledby="dialog-title">
+    <form id="session-form">
+      <div class="dialog-heading"><div><h2 id="dialog-title">新增训练</h2><p>记录日期、动作和每组表现。</p></div><button type="button" id="close-dialog" class="icon-button" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="dialog-body">
+        <div class="session-fields">
+          <label class="field">训练日期<input type="date" id="session-date" required></label>
+          <label class="field">训练名称<input type="text" id="session-title" maxlength="60" placeholder="例如 全身力量" required></label>
+        </div>
+        <details class="paste-details">
+          <summary>粘贴教练的文字记录</summary>
+          <label class="field" for="paste-text">每行一个动作。支持「哑铃深蹲 10/8/3」、「俯卧撑 2组」或「平板支撑 30秒，25秒」。未写重量单位时按公斤录入。<textarea id="paste-text" rows="3" placeholder="例如 哑铃深蹲 10/8/3"></textarea></label>
+          <button type="button" id="paste-button" class="button button-secondary">填入动作</button>
+        </details>
+        <div id="exercise-rows" class="exercise-rows"></div>
+        <button class="button button-secondary" type="button" id="add-exercise"><svg class="icon"><use href="#i-plus"></use></svg>添加动作</button>
+        <label class="field notes-field">训练备注<textarea id="session-notes" maxlength="600" rows="3" placeholder="可以记下器械设置、计重方式或最后一组余力。"></textarea></label>
+        <p id="form-message" role="status"></p>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-danger" id="delete-session" type="button" hidden>删除训练</button>
+        <span></span>
+        <button class="button button-secondary" type="button" id="cancel-session">取消</button>
+        <button class="button button-primary" type="submit">保存训练</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="demo-dialog" class="session-dialog demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="dialog-heading">
+      <div><h2 id="demo-dialog-title"></h2><p id="demo-dialog-meta"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="关闭示范"><svg class="icon"><use href="#i-close"></use></svg></button></form>
+    </div>
+    <div class="demo-dialog-body">
+      <label id="demo-variant-control" class="select-field" hidden><span class="sr-only">选择动作版本</span><select id="demo-variant"></select><svg class="icon"><use href="#i-chevron"></use></svg></label>
+      <figure class="demo-figure">
+        <img id="demo-dialog-image" alt="" decoding="async">
+        <figcaption id="demo-caption"></figcaption>
+      </figure>
+      <div class="demo-dialog-actions">
+        <button id="demo-playback" class="button button-primary" type="button">暂停动图</button>
+        <span class="demo-credit"><a id="demo-original" href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">开源示意图 · CC0</a><a id="demo-motion-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></span>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
