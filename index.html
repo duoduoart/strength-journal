@@ -148,7 +148,7 @@
       </section>
 
       <section id="view-exercises" class="inner-view" aria-labelledby="exercises-heading" hidden>
-        <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作过程或起止姿势。器械设置和动作细节以教练指导为准。</p></div>
+        <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作示范、练习要点和常见错误。</p></div>
         <div class="demo-filters" role="group" aria-label="筛选部位">
           <button class="button button-secondary" type="button" data-demo-filter="all" aria-pressed="true">全部</button>
           <button class="button button-secondary" type="button" data-demo-filter="upper" aria-pressed="false">上肢</button>
@@ -156,7 +156,7 @@
           <button class="button button-secondary" type="button" data-demo-filter="variants" aria-pressed="false">动作变式</button>
         </div>
         <div id="demo-library" class="demo-grid"></div>
-        <p class="demo-source">示意图来自 <a href="https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations（CC0）</a>。部分真人动图由 Goulart 在 <a href="https://wger.de/" target="_blank" rel="noopener noreferrer">wger</a> 发布，已裁剪为循环片段，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</p>
+        <p class="demo-source">播放时从本站读取随网页发布的 WebP 文件。姿势插图来自 <a href="https://github.com/hitmanrepo/open-exercise-illustrations/tree/2786aefa4b36a08faeca8114e0d1eb0af3ef6732" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations（CC0）</a>。真人动图由 Goulart 在 <a href="https://wger.de/" target="_blank" rel="noopener noreferrer">wger</a> 发布，已剪成循环片段，采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</p>
       </section>
 
       <section id="view-progress" class="inner-view" aria-labelledby="progress-heading" hidden>
@@ -203,13 +203,27 @@
     </div>
     <div class="demo-dialog-body">
       <label id="demo-variant-control" class="select-field" hidden><span class="sr-only">选择动作版本</span><select id="demo-variant"></select><svg class="icon"><use href="#i-chevron"></use></svg></label>
-      <figure class="demo-figure">
-        <img id="demo-dialog-image" alt="" decoding="async">
-        <figcaption id="demo-caption"></figcaption>
-      </figure>
-      <div class="demo-dialog-actions">
-        <button id="demo-playback" class="button button-primary" type="button">暂停动图</button>
-        <span class="demo-credit"><a id="demo-original" href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">开源示意图 · CC0</a><a id="demo-motion-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></span>
+      <div class="demo-dialog-grid">
+        <div class="demo-visual">
+          <figure class="demo-figure">
+            <img id="demo-dialog-image" alt="" decoding="async">
+            <figcaption id="demo-caption"></figcaption>
+          </figure>
+          <div class="demo-dialog-actions">
+            <button id="demo-playback" class="button button-primary" type="button">暂停动图</button>
+            <span class="demo-credit"><a id="demo-original" href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">开源示意图 · CC0</a><a id="demo-motion-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></span>
+          </div>
+        </div>
+        <section id="demo-technique" class="demo-technique" aria-label="练习提示" aria-live="polite" hidden>
+          <div class="demo-technique-card">
+            <h3>动作要点</h3>
+            <ul id="demo-tip-list"></ul>
+          </div>
+          <div class="demo-technique-card demo-technique-caution">
+            <h3>注意事项</h3>
+            <p id="demo-caution"></p>
+          </div>
+        </section>
       </div>
     </div>
   </dialog>

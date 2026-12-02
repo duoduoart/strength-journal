@@ -2,6 +2,8 @@
 
 用浏览器记录力量训练，按日期查看动作和组数，回顾主要肌群分布和同一动作的表现。网站还提供常见动作的姿势示意和动图。
 
+[打开在线力量日记](https://duoduoart.github.io/strength-journal/)
+
 ## 本地使用
 
 在项目目录运行以下命令，再打开 [本地力量日记](http://127.0.0.1:8765/)。
@@ -24,4 +26,4 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ## 动作素材
 
-插图采用 CC0，真人动作片段采用 CC BY-SA 4.0。各文件的作者、修改和来源见素材说明。 [插图来源](exercise-media/SOURCE.md) · [真人动图来源](exercise-media/WGER-SOURCES.md)
+插图采用 CC0，真人动作片段采用 CC BY-SA 4.0。WebP 文件随仓库和站点一起发布，播放时由本站提供。各文件的作者、修改和来源见素材说明。 [插图来源](exercise-media/SOURCE.md) · [真人动图来源](exercise-media/WGER-SOURCES.md)
