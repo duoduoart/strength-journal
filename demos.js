@@ -223,6 +223,7 @@
   const animation = (asset) => './exercise-media/' + asset + '.webp';
   const playIcon = '<svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>';
   const get = (id) => document.getElementById(id);
+  const muscleGuides = window.strengthExerciseMuscles ?? {};
 
   function demoCard(demo) {
     return '<button class="demo-card" type="button" data-demo-key="' + demo.key + '">'
@@ -245,6 +246,12 @@
     const techniquePanel = get('demo-technique');
     const tipList = get('demo-tip-list');
     const caution = get('demo-caution');
+    const musclePanel = get('demo-muscles');
+    const muscleAtlas = get('demo-muscle-atlas');
+    const primaryMuscles = get('demo-primary-muscles');
+    const secondaryMuscles = get('demo-secondary-muscles');
+    const secondaryGroup = get('demo-secondary-muscle-group');
+    const canvases = { front: get('demo-muscle-front'), back: get('demo-muscle-back') };
     const prefersStill = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let active = null;
     let playing = false;
@@ -257,7 +264,11 @@
       const matching = demos.filter((demo) => {
         if (group === 'variants' && demo.variants.length < 2) return false;
         if (group !== 'all' && group !== 'variants' && demo.group !== group) return false;
-        const keywords = [demo.title, demo.label, demo.equipment, ...(demo.aliases ?? []), ...demo.variants.flat()];
+        const muscleNames = demo.variants.flatMap(([asset]) => {
+          const muscles = muscleGuides[asset];
+          return muscles ? [...muscles.primary, ...muscles.secondary] : [];
+        });
+        const keywords = [demo.title, demo.label, demo.equipment, ...(demo.aliases ?? []), ...demo.variants.flat(), ...muscleNames];
         const text = normalizeSearch(keywords.join(' '));
         return terms.every((term) => text.includes(term));
       });
@@ -287,8 +298,28 @@
       return asset;
     }
 
+    function renderMuscles(asset) {
+      if (!musclePanel) return;
+      const muscles = muscleGuides[asset];
+      musclePanel.hidden = !muscles;
+      if (!muscles) return;
+      primaryMuscles.textContent = muscles.primary.join('、');
+      secondaryGroup.hidden = muscles.secondary.length === 0;
+      secondaryMuscles.textContent = muscles.secondary.join('、');
+
+      const painted = window.strengthMuscleMap?.draw(canvases, muscles) === true;
+      muscleAtlas.hidden = !painted;
+      if (painted && !prefersStill?.matches) {
+        for (const canvas of Object.values(canvases)) {
+          canvas.animate?.([{ opacity: 0.3 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+        }
+      }
+    }
+
     function renderVariant() {
-      const guide = technique[renderMedia()];
+      const asset = renderMedia();
+      renderMuscles(asset);
+      const guide = technique[asset];
       techniquePanel.hidden = !guide;
       if (!guide) return;
       tipList.replaceChildren(...guide.tips.map((text) => {

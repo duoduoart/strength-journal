@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="./progress.css">
   <link rel="stylesheet" href="./demos.css">
   <script src="./calendar.js" defer></script>
+  <script src="./muscle-media/paths.js" defer></script>
+  <script src="./muscle-map.js" defer></script>
+  <script src="./exercise-muscles.js" defer></script>
   <script src="./demos.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
@@ -148,7 +151,7 @@
       </section>
 
       <section id="view-exercises" class="inner-view" aria-labelledby="exercises-heading" hidden>
-        <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作示范、练习要点和常见错误。</p></div>
+        <div class="inner-heading"><h1 id="exercises-heading">动作示范</h1><p>点开查看动作示范、训练肌群和练习要点。</p></div>
         <div class="demo-tools">
           <label class="search-field">
             <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -224,6 +227,32 @@
             <span class="demo-credit"><a id="demo-original" href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">开源示意图 · CC0</a><a id="demo-motion-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" hidden>CC BY-SA 4.0</a></span>
           </div>
         </div>
+        <section id="demo-muscles" class="demo-muscles" aria-labelledby="demo-muscles-heading" hidden>
+          <h3 id="demo-muscles-heading">训练肌群</h3>
+          <dl class="demo-muscle-list" aria-live="polite">
+            <div><dt><span class="demo-muscle-swatch is-primary" aria-hidden="true"></span>主要肌群</dt><dd id="demo-primary-muscles"></dd></div>
+            <div id="demo-secondary-muscle-group"><dt><span class="demo-muscle-swatch is-secondary" aria-hidden="true"></span>协同与稳定肌群</dt><dd id="demo-secondary-muscles"></dd></div>
+          </dl>
+          <div id="demo-muscle-atlas" hidden>
+            <div class="demo-muscle-views" aria-label="肌群对应的体表区域" role="group">
+              <figure>
+                <div class="demo-muscle-body">
+                  <img src="./muscle-media/front.webp" alt="" loading="lazy" decoding="async">
+                  <canvas id="demo-muscle-front" width="384" height="576" aria-hidden="true"></canvas>
+                </div>
+                <figcaption>正面</figcaption>
+              </figure>
+              <figure>
+                <div class="demo-muscle-body">
+                  <img src="./muscle-media/back.webp" alt="" loading="lazy" decoding="async">
+                  <canvas id="demo-muscle-back" width="384" height="576" aria-hidden="true"></canvas>
+                </div>
+                <figcaption>背面</figcaption>
+              </figure>
+            </div>
+            <p class="demo-muscle-credit">图示标出可定位的体表区域。<a href="https://github.com/Jsplice/MuscleMap/tree/170cfacda79376dd59ac0cf2f7dfab8ff9f4443a" target="_blank" rel="noopener noreferrer">MuscleMap · MIT</a></p>
+          </div>
+        </section>
         <section id="demo-technique" class="demo-technique" aria-label="练习提示" aria-live="polite" hidden>
           <div class="demo-technique-card">
             <h3>动作要点</h3>

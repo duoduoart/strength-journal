@@ -1,0 +1,242 @@
+'use strict';
+
+(() => {
+  const exerciseMuscles = {
+    'deadlift': {
+      primary: ['臀大肌', '腘绳肌', '股四头肌（起拉时伸膝）'],
+      secondary: ['竖脊肌和腹部肌群（稳定躯干）', '背阔肌（稳住杠铃路径）', '前臂屈肌群（握持）'],
+      primaryRegions: ['GLUTES', 'HAMSTRINGS', 'QUADS'],
+      secondaryRegions: ['BACK_LOWER', 'CORE', 'LATS', 'FOREARMS'],
+    },
+    'seated-cable-row': {
+      primary: ['背阔肌', '菱形肌和斜方肌中束'],
+      secondary: ['三角肌后束（协同伸肩）', '肱二头肌和肱肌（屈肘）'],
+      primaryRegions: ['LATS', 'RHOMBOIDS', 'TRAPEZIUS'],
+      secondaryRegions: ['SHOULDERS_REAR', 'BICEPS'],
+    },
+    'lat-pulldown': {
+      primary: ['背阔肌', '大圆肌'],
+      secondary: ['肱二头肌和肱肌（屈肘）', '斜方肌和菱形肌（控制肩胛骨）'],
+      primaryRegions: ['LATS'],
+      secondaryRegions: ['BICEPS', 'TRAPEZIUS', 'RHOMBOIDS'],
+    },
+    'pull-up': {
+      primary: ['背阔肌', '大圆肌'],
+      secondary: ['肱二头肌和肱肌（屈肘）', '斜方肌下束（控制肩胛骨）', '腹部肌群（稳定躯干）'],
+      primaryRegions: ['LATS'],
+      secondaryRegions: ['BICEPS', 'TRAPEZIUS', 'CORE'],
+    },
+    'pec-deck': {
+      primary: ['胸大肌'],
+      secondary: ['三角肌前束（协同合臂）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['SHOULDERS_FRONT'],
+    },
+    'smith-machine-bench-press': {
+      primary: ['胸大肌'],
+      secondary: ['三角肌前束（协同推起）', '肱三头肌（伸肘）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['SHOULDERS_FRONT', 'TRICEPS'],
+    },
+    'dumbbell-shoulder-press': {
+      primary: ['三角肌前束和中束'],
+      secondary: ['肱三头肌（伸肘）', '斜方肌和前锯肌（带动肩胛骨上旋）'],
+      primaryRegions: ['SHOULDERS_FRONT', 'SHOULDERS_SIDE'],
+      secondaryRegions: ['TRICEPS', 'TRAPEZIUS'],
+    },
+    'seated-dumbbell-curl': {
+      primary: ['肱二头肌'],
+      secondary: ['肱肌和肱桡肌（协同屈肘）', '前臂肌群（稳定手腕）'],
+      primaryRegions: ['BICEPS'],
+      secondaryRegions: ['FOREARMS'],
+    },
+    'goblet-squat': {
+      primary: ['股四头肌', '臀大肌'],
+      secondary: ['大收肌（协同伸髋）', '腹部肌群和竖脊肌（稳定躯干）'],
+      primaryRegions: ['QUADS', 'GLUTES'],
+      secondaryRegions: ['ADDUCTORS', 'CORE', 'BACK_LOWER'],
+    },
+    'squat': {
+      primary: ['股四头肌', '臀大肌'],
+      secondary: ['大收肌（协同伸髋）', '腹部肌群和竖脊肌（稳定躯干）'],
+      primaryRegions: ['QUADS', 'GLUTES'],
+      secondaryRegions: ['ADDUCTORS', 'CORE', 'BACK_LOWER'],
+    },
+    'hip-adduction-machine': {
+      primary: ['大收肌、长收肌和短收肌'],
+      secondary: ['股薄肌和耻骨肌（协同内收）'],
+      primaryRegions: ['ADDUCTORS'],
+      secondaryRegions: [],
+    },
+    'wall-sit': {
+      primary: ['股四头肌（持续维持膝角）'],
+      secondary: ['臀大肌和小腿肌群（稳定下肢）'],
+      primaryRegions: ['QUADS'],
+      secondaryRegions: ['GLUTES', 'CALVES'],
+    },
+    'dumbbell-fly': {
+      primary: ['胸大肌'],
+      secondary: ['三角肌前束（协同合臂）', '肩袖肌群（稳定肩关节）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['SHOULDERS_FRONT'],
+    },
+    'rear-delt-fly': {
+      primary: ['三角肌后束'],
+      secondary: ['菱形肌和斜方肌中束（控制肩胛骨）', '竖脊肌（稳定躯干）'],
+      primaryRegions: ['SHOULDERS_REAR'],
+      secondaryRegions: ['RHOMBOIDS', 'TRAPEZIUS', 'BACK_LOWER'],
+    },
+    'hip-abduction-machine': {
+      primary: ['臀中肌和臀小肌'],
+      secondary: ['阔筋膜张肌（协同外展）'],
+      primaryRegions: ['ABDUCTORS'],
+      secondaryRegions: [],
+    },
+    'push-up': {
+      primary: ['胸大肌'],
+      secondary: ['肱三头肌和三角肌前束（协同推起）', '前锯肌（控制肩胛骨）', '腹部肌群和臀大肌（稳定躯干与骨盆）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['TRICEPS', 'SHOULDERS_FRONT', 'CORE', 'GLUTES'],
+    },
+    'bench-press': {
+      primary: ['胸大肌'],
+      secondary: ['三角肌前束（协同推起）', '肱三头肌（伸肘）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['SHOULDERS_FRONT', 'TRICEPS'],
+    },
+    'incline-dumbbell-press': {
+      primary: ['胸大肌（偏锁骨部）'],
+      secondary: ['三角肌前束（协同推起）', '肱三头肌（伸肘）'],
+      primaryRegions: ['CHEST'],
+      secondaryRegions: ['SHOULDERS_FRONT', 'TRICEPS'],
+    },
+    'lateral-raises': {
+      primary: ['三角肌中束'],
+      secondary: ['冈上肌（协同外展）', '斜方肌和前锯肌（带动肩胛骨上旋）'],
+      primaryRegions: ['SHOULDERS_SIDE'],
+      secondaryRegions: ['TRAPEZIUS'],
+    },
+    'face-pulls': {
+      primary: ['三角肌后束', '斜方肌中束和菱形肌'],
+      secondary: ['冈下肌和小圆肌（外旋阶段）', '肱二头肌和肱肌（屈肘）'],
+      primaryRegions: ['SHOULDERS_REAR', 'TRAPEZIUS', 'RHOMBOIDS'],
+      secondaryRegions: ['BICEPS'],
+    },
+    'bent-over-row': {
+      primary: ['背阔肌', '菱形肌和斜方肌中束'],
+      secondary: ['三角肌后束（协同伸肩）', '肱二头肌和肱肌（屈肘）', '竖脊肌和腹部肌群（稳定躯干）'],
+      primaryRegions: ['LATS', 'RHOMBOIDS', 'TRAPEZIUS'],
+      secondaryRegions: ['SHOULDERS_REAR', 'BICEPS', 'BACK_LOWER', 'CORE'],
+    },
+    'dumbbell-row': {
+      primary: ['背阔肌', '菱形肌和斜方肌中束'],
+      secondary: ['三角肌后束（协同伸肩）', '肱二头肌和肱肌（屈肘）', '腹斜肌（抵抗躯干旋转）'],
+      primaryRegions: ['LATS', 'RHOMBOIDS', 'TRAPEZIUS'],
+      secondaryRegions: ['SHOULDERS_REAR', 'BICEPS', 'OBLIQUES'],
+    },
+    'tricep-pushdowns': {
+      primary: ['肱三头肌'],
+      secondary: ['肘肌（协同伸肘）', '前臂肌群（握持和稳定手腕）'],
+      primaryRegions: ['TRICEPS'],
+      secondaryRegions: ['FOREARMS'],
+    },
+    'hammer-curls': {
+      primary: ['肱二头肌、肱肌和肱桡肌（屈肘）'],
+      secondary: ['三角肌前束（稳定肩关节）', '前臂屈肌群（握持和稳定手腕）'],
+      primaryRegions: ['BICEPS', 'FOREARMS'],
+      secondaryRegions: ['SHOULDERS_FRONT'],
+    },
+    'assisted-pull-up': {
+      primary: ['背阔肌', '大圆肌'],
+      secondary: ['肱二头肌和肱肌（屈肘）', '斜方肌下束（控制肩胛骨）', '腹部肌群（稳定躯干）'],
+      primaryRegions: ['LATS'],
+      secondaryRegions: ['BICEPS', 'TRAPEZIUS', 'CORE'],
+    },
+    'romanian-deadlift': {
+      primary: ['腘绳肌', '臀大肌'],
+      secondary: ['大收肌（协同伸髋）', '竖脊肌和腹部肌群（稳定躯干）', '前臂屈肌群（握持）'],
+      primaryRegions: ['HAMSTRINGS', 'GLUTES'],
+      secondaryRegions: ['ADDUCTORS', 'BACK_LOWER', 'CORE', 'FOREARMS'],
+    },
+    'hip-thrusts': {
+      primary: ['臀大肌'],
+      secondary: ['腘绳肌和大收肌（协同伸髋）', '腹部肌群（保持骨盆稳定）'],
+      primaryRegions: ['GLUTES'],
+      secondaryRegions: ['HAMSTRINGS', 'ADDUCTORS', 'CORE'],
+    },
+    'glute-bridge': {
+      primary: ['臀大肌'],
+      secondary: ['腘绳肌（协同伸髋）', '腹部肌群（保持骨盆稳定）'],
+      primaryRegions: ['GLUTES'],
+      secondaryRegions: ['HAMSTRINGS', 'CORE'],
+    },
+    'bulgarian-split-squat': {
+      primary: ['前腿股四头肌', '前腿臀大肌'],
+      secondary: ['臀中肌（稳定骨盆）', '大收肌（协同伸髋）', '腹部肌群（稳定躯干）'],
+      primaryRegions: ['QUADS', 'GLUTES'],
+      secondaryRegions: ['ABDUCTORS', 'ADDUCTORS', 'CORE'],
+    },
+    'reverse-lunge': {
+      primary: ['前腿股四头肌', '前腿臀大肌'],
+      secondary: ['臀中肌（稳定骨盆）', '腘绳肌（协同伸髋）', '腹部肌群（稳定躯干）'],
+      primaryRegions: ['QUADS', 'GLUTES'],
+      secondaryRegions: ['ABDUCTORS', 'HAMSTRINGS', 'CORE'],
+    },
+    'leg-press-moving-plate': {
+      primary: ['股四头肌', '臀大肌'],
+      secondary: ['大收肌（协同伸髋）', '腘绳肌（协同伸髋与稳定膝关节）'],
+      primaryRegions: ['QUADS', 'GLUTES'],
+      secondaryRegions: ['ADDUCTORS', 'HAMSTRINGS'],
+    },
+    'leg-extension': {
+      primary: ['股四头肌'],
+      secondary: [],
+      primaryRegions: ['QUADS'],
+      secondaryRegions: [],
+    },
+    'seated-leg-curl': {
+      primary: ['腘绳肌'],
+      secondary: ['腓肠肌（协同屈膝）'],
+      primaryRegions: ['HAMSTRINGS'],
+      secondaryRegions: ['CALVES'],
+    },
+    'calf-raises': {
+      primary: ['腓肠肌和比目鱼肌'],
+      secondary: ['胫骨后肌和腓骨肌群（稳定足踝）'],
+      primaryRegions: ['CALVES'],
+      secondaryRegions: [],
+    },
+    'plank': {
+      primary: ['腹直肌、腹横肌和腹斜肌（维持躯干姿势）'],
+      secondary: ['臀大肌和股四头肌（保持髋膝伸直）', '前锯肌（稳定肩胛骨）'],
+      primaryRegions: ['CORE', 'OBLIQUES'],
+      secondaryRegions: ['GLUTES', 'QUADS'],
+    },
+    'side-plank': {
+      primary: ['腹斜肌和腰方肌（抵抗躯干侧屈）'],
+      secondary: ['臀中肌（稳定骨盆）', '三角肌和肩袖肌群（稳定支撑侧肩关节）'],
+      primaryRegions: ['OBLIQUES'],
+      secondaryRegions: ['ABDUCTORS', 'SHOULDERS_SIDE'],
+    },
+    'dead-bug': {
+      primary: ['腹直肌、腹横肌和腹斜肌（控制腰背与骨盆）'],
+      secondary: ['髋屈肌群（控制腿的位置）'],
+      primaryRegions: ['CORE', 'OBLIQUES'],
+      secondaryRegions: [],
+    },
+    'bird-dog': {
+      primary: ['竖脊肌和多裂肌（维持脊柱姿势）', '腹横肌和腹斜肌（抵抗躯干旋转）'],
+      secondary: ['臀大肌（抬腿）', '三角肌前束（抬臂）'],
+      primaryRegions: ['BACK_LOWER', 'CORE', 'OBLIQUES'],
+      secondaryRegions: ['GLUTES', 'SHOULDERS_FRONT'],
+    },
+    'pallof-press': {
+      primary: ['腹斜肌和腹横肌（抵抗躯干旋转）'],
+      secondary: ['肱三头肌（伸肘推举）', '臀中肌（稳定骨盆）'],
+      primaryRegions: ['OBLIQUES', 'CORE'],
+      secondaryRegions: ['TRICEPS', 'ABDUCTORS'],
+    },
+  };
+
+  window.strengthExerciseMuscles = exerciseMuscles;
+})();
